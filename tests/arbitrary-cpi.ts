@@ -1,5 +1,5 @@
 import * as anchor from "@coral-xyz/anchor";
-import { Program, BN } from "@coral-xyz/anchor";
+import { Program } from "@coral-xyz/anchor";
 import { Keypair, PublicKey, LAMPORTS_PER_SOL } from "@solana/web3.js";
 import { expect } from "chai";
 
@@ -36,7 +36,7 @@ describe("Lab 01 Practice: Arbitrary CPI Security Challenge", () => {
   it("1. VULNERABLE: Attacker passes unverified fake program ID for CPI", async () => {
     // -------------------------------------------------------------------------
     // TODO: Write your test here!
-    // 1. Define amount = new BN(1_000_000)
+    // 1. Define amount = new anchor.BN(1_000_000)
     // 2. Call program.methods.transferTokensInsecure(amount)
     // 3. Pass fakeMaliciousProgram as tokenProgram in accounts
     // 4. Observe that the contract does NOT block unverified program IDs!

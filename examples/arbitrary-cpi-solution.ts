@@ -1,5 +1,5 @@
 import * as anchor from "@coral-xyz/anchor";
-import { Program, BN } from "@coral-xyz/anchor";
+import { Program } from "@coral-xyz/anchor";
 import { Keypair, PublicKey, LAMPORTS_PER_SOL } from "@solana/web3.js";
 import { expect } from "chai";
 
@@ -33,7 +33,7 @@ describe("Lab 01 Solution: Arbitrary CPI Security Challenge", () => {
   });
 
   it("1. VULNERABLE: Attacker passes unverified fake program ID for CPI", async () => {
-    const amount = new BN(1_000_000);
+    const amount = new anchor.BN(1_000_000);
 
     try {
       await program.methods
@@ -52,7 +52,7 @@ describe("Lab 01 Solution: Arbitrary CPI Security Challenge", () => {
   });
 
   it("2. SECURE: Contract verification blocks fake program IDs using manual checks", async () => {
-    const amount = new BN(1_000_000);
+    const amount = new anchor.BN(1_000_000);
 
     try {
       await program.methods
